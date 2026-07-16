@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Vamos Gonnet — Fixture Clausura 2026</title>
+<style>
+  :root {
+    --ground: #0d0d0d;
+    --panel: #161513;
+    --panel-2: #1e1c18;
+    --line: #322e26;
+    --text: #f4f1e8;
+    --muted: #b3ab97;
+    --yellow: #ffcb05;
+    --yellow-deep: #f2b200;
+    --ink: #ffcb05;
+    --on-yellow: #0d0d0d;
+    --good: #58c26a;
+    --draw: #e8b93b;
+    --bad: #e0574e;
+    --shadow: 0 18px 44px rgba(0,0,0,.5);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #fff7dc;
+      --panel: #ffffff;
+      --panel-2: #fffbe9;
+      --line: #eadaa0;
+      --text: #191712;
+      --muted: #6e6444;
+      --ink: #0d0d0d;
+      --shadow: 0 18px 40px rgba(120,96,0,.18);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0d0d0d;--panel:#161513;--panel-2:#1e1c18;--line:#322e26;--text:#f4f1e8;--muted:#b3ab97;--ink:#ffcb05;--shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+  :root[data-theme="light"] {
+    --ground:#fff7dc;--panel:#ffffff;--panel-2:#fffbe9;--line:#eadaa0;--text:#191712;--muted:#6e6444;--ink:#0d0d0d;--shadow:0 18px 40px rgba(120,96,0,.18);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap {
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .diag {
+    background-image: repeating-linear-gradient(-45deg, transparent 0 22px, rgba(255,203,5,.05) 22px 44px);
+  }
+  .container { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+  .headfont { font-family: "Arial Black", "Segoe UI", Impact, sans-serif; font-weight: 900; letter-spacing: -0.5px; }
+  .eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow-deep); font-weight: 800; }
+
+  /* HERO */
+  .hero { padding: 46px 20px 30px; text-align: center; position: relative; }
+  .crest { width: 190px; height: 208px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.45)); }
+  .hero h1 {
+    font-family: "Arial Black", Impact, sans-serif; font-weight: 900;
+    font-size: clamp(44px, 12vw, 96px); line-height: .9; margin: 14px 0 6px;
+    text-transform: uppercase; font-style: italic; text-wrap: balance;
+    color: var(--ink);
+    text-shadow: 3px 3px 0 rgba(0,0,0,.25);
+  }
+  .hero h1 .y { color: var(--yellow); -webkit-text-stroke: 2px #0d0d0d; }
+  :root[data-theme="light"] .hero h1 .y, @media (prefers-color-scheme: light){ .hero h1 .y { -webkit-text-stroke: 2px #0d0d0d; } }
+  .hero .sub { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0 auto; line-height: 1.5; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .mini {
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  }
+  .mini b { color: var(--yellow-deep); }
+
+  /* COUNTDOWN */
+  .count-card {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+    color: #0d0d0d; border-radius: 20px; padding: 22px; margin: 26px 0 8px;
+    box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden;
+  }
+  .count-card::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent 0 30px, rgba(0,0,0,.05) 30px 60px);
+  }
+  .count-card .lbl { position: relative; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+  .count-card .rival { position: relative; font-size: 20px; font-weight: 900; margin: 4px 0 14px; font-family: "Arial Black", sans-serif; }
+  .clock { position: relative; display: flex; gap: 10px; justify-content: center; }
+  .unit { background: #0d0d0d; color: var(--yellow); border-radius: 12px; padding: 10px 6px; min-width: 68px; }
+  .unit .num { font-size: clamp(26px, 7vw, 38px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .unit .cap { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #d9c9a0; margin-top: 5px; }
+  .kickoff { position: relative; margin-top: 12px; font-weight: 800; font-size: 13px; }
+
+  /* SECTION HEAD */
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 6px; flex-wrap: wrap; }
+  .sec-head h2 { font-family: "Arial Black", Impact, sans-serif; font-weight: 900; text-transform: uppercase; font-style: italic; font-size: 30px; margin: 0; color: var(--ink); }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+  /* FILTERS */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
+  .filters button {
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+    padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer;
+    transition: .15s;
+  }
+  .filters button:hover { color: var(--text); border-color: var(--yellow-deep); }
+  .filters button[aria-pressed="true"] { background: var(--yellow); color: #0d0d0d; border-color: var(--yellow); }
+
+  /* FIXTURE */
+  .fixture { display: grid; gap: 10px; margin: 12px 0 8px; }
+  .match {
+    display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--line);
+    border-radius: 14px; padding: 13px 16px; transition: .16s; cursor: pointer;
+  }
+  .match:hover { transform: translateX(3px); border-left-color: var(--yellow); box-shadow: var(--shadow); }
+  .match.next { border-left-color: var(--yellow); background: var(--panel-2); }
+  .match .fecha { text-align: center; }
+  .match .fecha .n { font-family: "Arial Black", sans-serif; font-size: 22px; color: var(--yellow-deep); line-height: 1; }
+  .match .fecha .t { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .teams { display: flex; align-items: center; gap: 10px; font-weight: 700; flex-wrap: wrap; }
+  .teams .g { color: var(--ink); font-weight: 900; font-family: "Arial Black", sans-serif; }
+  .teams .vs { color: var(--muted); font-size: 11px; font-weight: 800; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; }
+  .teams .opp { color: var(--text); }
+  .side { font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; }
+  .side.local { background: rgba(255,203,5,.16); color: var(--yellow-deep); }
+  .side.visita { background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid var(--line); }
+  .flag { font-size: 10px; font-weight: 800; color: var(--bad); margin-left: 6px; }
+  .pred {
+    justify-self: end; width: 42px; height: 42px; border-radius: 11px; border: 2px dashed var(--line);
+    display: grid; place-items: center; font-size: 20px; background: transparent; cursor: pointer; transition: .15s;
+  }
+  .pred:hover { border-color: var(--yellow); }
+  .pred.win { border: 2px solid var(--good); background: rgba(88,194,106,.14); }
+  .pred.draw { border: 2px solid var(--draw); background: rgba(232,185,59,.14); }
+  .pred.loss { border: 2px solid var(--bad); background: rgba(224,87,78,.14); }
+
+  .tally { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; }
+  .tally span { font-weight: 800; font-size: 13px; color: var(--muted); }
+  .tally b { color: var(--text); }
+  .hint { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+
+  /* JERSEY */
+  .jersey-sec { margin: 44px 0; }
+  .jersey-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px;
+    display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; box-shadow: var(--shadow);
+  }
+  .jersey-card h3 { font-family: "Arial Black", sans-serif; text-transform: uppercase; font-style: italic; margin: 0 0 6px; font-size: 24px; color: var(--ink); }
+  .jersey-card p { color: var(--muted); margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 800; }
+  .field input {
+    width: 100%; background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 11px 13px; font-size: 15px; font-weight: 700; font-family: inherit;
+  }
+  .field input:focus { outline: none; border-color: var(--yellow); }
+  .field.num input { width: 110px; }
+
+  footer { text-align: center; padding: 30px 20px 44px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 20px; }
+  footer .chant { font-family: "Arial Black", sans-serif; font-style: italic; color: var(--ink); font-size: 20px; text-transform: uppercase; }
+  footer small { display: block; margin-top: 8px; font-size: 12px; }
+
+  .theme-toggle {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    width: 40px; height: 40px; border-radius: 11px; cursor: pointer; font-size: 17px;
+  }
+
+  @media (max-width: 620px) {
+    .jersey-card { grid-template-columns: 1fr; }
+    .match { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 12px; }
+    .sec-head h2 { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap diag">
+  <button class="theme-toggle" id="themeBtn" title="Cambiar tema">🌓</button>
+
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="crest" viewBox="0 0 200 220" role="img" aria-label="Escudo S.F.P. Gonnet">
+      <defs>
+        <path id="topArc" d="M32,74 Q100,26 168,74" fill="none"/>
+      </defs>
+      <path d="M22,34 Q22,22 34,22 L166,22 Q178,22 178,34 L178,120 Q178,178 100,206 Q22,178 22,120 Z"
+            fill="#ffcb05" stroke="#0d0d0d" stroke-width="7"/>
+      <text font-family="Arial Black, sans-serif" font-weight="900" font-size="15" fill="#0d0d0d" letter-spacing="1.5">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">S.F.P. GONNET</textPath>
+      </text>
+      <!-- G swoosh -->
+      <g>
+        <ellipse cx="100" cy="118" rx="62" ry="52" fill="none" stroke="#0d0d0d" stroke-width="22"/>
+        <rect x="100" y="106" width="70" height="24" fill="#ffcb05"/>
+        <rect x="100" y="112" width="42" height="20" fill="#0d0d0d"/>
+      </g>
+      <!-- soccer ball -->
+      <g transform="translate(100,118)">
+        <circle r="30" fill="#ffffff" stroke="#0d0d0d" stroke-width="3"/>
+        <polygon points="0,-13 12,-4 8,11 -8,11 -12,-4" fill="#0d0d0d"/>
+        <path d="M0,-30 L0,-13 M13,-4 L28,-11 M8,11 L18,25 M-8,11 L-18,25 M-13,-4 L-28,-11" stroke="#0d0d0d" stroke-width="3" fill="none"/>
+      </g>
+      <text x="100" y="192" font-family="Arial Black, sans-serif" font-weight="900" font-size="20" fill="#0d0d0d" text-anchor="middle" letter-spacing="2">1982</text>
+    </svg>
+
+    <div class="eyebrow">El club más lindo del mundo · desde 1982</div>
+    <h1>Vamos <span class="y">Gonnet</span></h1>
+    <p class="sub">Fixture del <b>Torneo Clausura 2026</b> · Primera Divisional "A" · Liga Amateur Platense. ¡Arrancamos el fin de semana del 25 y 26 de julio!</p>
+    <div class="badge-row">
+      <span class="mini">💛🖤 Amarillo y negro</span>
+      <span class="mini"><b>15</b> fechas</span>
+      <span class="mini"><b>16</b> equipos</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- COUNTDOWN -->
+    <div class="count-card" id="countCard">
+      <div class="lbl">⏱ Cuenta regresiva · Fecha 1</div>
+      <div class="rival" id="countRival">Gonnet vs Alumni LH</div>
+      <div class="clock" id="clock">
+        <div class="unit"><div class="num" id="d">–</div><div class="cap">Días</div></div>
+        <div class="unit"><div class="num" id="h">–</div><div class="cap">Horas</div></div>
+        <div class="unit"><div class="num" id="m">–</div><div class="cap">Min</div></div>
+        <div class="unit"><div class="num" id="s">–</div><div class="cap">Seg</div></div>
+      </div>
+      <div class="kickoff">🏟️ Sábado 25 de julio de 2026</div>
+    </div>
+
+    <!-- FIXTURE -->
+    <div class="sec-head">
+      <h2>El camino de Gonnet</h2>
+      <p>Tocá cada partido para marcar tu predicción 👇</p>
+    </div>
+    <div class="filters" id="filters">
+      <button data-f="all" aria-pressed="true">Todos</button>
+      <button data-f="local">De local 🏠</button>
+      <button data-f="visita">De visitante ✈️</button>
+    </div>
+    <div class="tally" id="tally"></div>
+    <div class="fixture" id="fixture"></div>
+    <p class="hint">Tus predicciones se guardan solas en este dispositivo. ⚪→✅ ganamos · 🤝 empate · ❌</p>
+
+    <!-- JERSEY -->
+    <section class="jersey-sec">
+      <div class="jersey-card">
+        <svg viewBox="0 0 200 210" aria-label="Camiseta de Gonnet">
+          <path d="M60,20 L80,10 Q100,24 120,10 L140,20 L175,42 L158,74 L142,64 L142,196 Q100,206 58,196 L58,64 L42,74 L25,42 Z"
+                fill="#ffcb05" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M80,10 Q100,24 120,10 L128,18 Q100,36 72,18 Z" fill="#0d0d0d"/>
+          <path d="M58,64 L58,196 Q66,199 74,200 L74,64 Z M142,64 L142,196 Q134,199 126,200 L126,64 Z" fill="#0d0d0d" opacity=".85"/>
+          <text id="jName" x="100" y="96" font-family="Arial Black, sans-serif" font-size="17" fill="#0d0d0d" text-anchor="middle" letter-spacing="1">GONNET</text>
+          <text id="jNum" x="100" y="168" font-family="Arial Black, sans-serif" font-size="86" font-weight="900" fill="#0d0d0d" text-anchor="middle">10</text>
+        </svg>
+        <div>
+          <h3>Tu camiseta</h3>
+          <p>Poné el nombre y el número de tu hijo. La camiseta se arma sola con los colores de Gonnet. 💛</p>
+          <div class="field">
+            <label for="inName">Nombre / apodo</label>
+            <input id="inName" maxlength="11" value="GONNET" autocomplete="off">
+          </div>
+          <div class="field num">
+            <label for="inNum">Número</label>
+            <input id="inNum" maxlength="2" value="10" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="chant">¡Dale campeón, dale Gonnet! 🟡⚫</div>
+    <small>S.F.P. Gonnet · "El club más lindo del mundo" · Fundado en 1982</small>
+    <small>📍 19 y 484, Gonnet · 📸 @sfpgonnet — Instagram · Facebook · TikTok</small>
+  </footer>
+</div>
+
+<script>
+  // ---- Datos del fixture de Gonnet (Clausura 2026) ----
+  const M = [
+    { n:1,  opp:"Alumni LH",        home:true  },
+    { n:2,  opp:"C. Fomento LH",    home:false },
+    { n:3,  opp:"C.C. Tolosano",    home:true  },
+    { n:4,  opp:"C.R.I.B.A.",       home:true  },
+    { n:5,  opp:"A.D.I.P.",         home:true  },
+    { n:6,  opp:"San Lorenzo VC",   home:false },
+    { n:7,  opp:"Las Malvinas",     home:true  },
+    { n:8,  opp:"A. Nueva Alianza", home:false },
+    { n:9,  opp:"Everton",          home:true  },
+    { n:10, opp:"For Ever",         home:false },
+    { n:11, opp:"Unidos de Olmos",  home:true  },
+    { n:12, opp:"Peñarol Inf.",     home:false },
+    { n:13, opp:"Asoc. C. Brandsen",home:true  },
+    { n:14, opp:"C.R.I.S.F.A.",     home:false },
+    { n:15, opp:"Estrella BSSO",    home:true  },
+  ];
+
+  const STATES = ["", "win", "draw", "loss"];
+  const ICON = { "":"⚪", win:"✅", draw:"🤝", loss:"❌" };
+  const KEY = "gonnet_preds_v1";
+  let preds = {};
+  try { preds = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { preds = {}; }
+
+  const fxEl = document.getElementById("fixture");
+  const tallyEl = document.getElementById("tally");
+  let filter = "all";
+  const NEXT = 1; // próxima fecha a jugar
+
+  function render() {
+    fxEl.innerHTML = "";
+    M.filter(m => filter === "all" || (filter === "local" ? m.home : !m.home)).forEach(m => {
+      const st = preds[m.n] || "";
+      const card = document.createElement("div");
+      card.className = "match" + (m.n === NEXT ? " next" : "");
+      const local = m.home ? "Gonnet" : m.opp;
+      const visita = m.home ? m.opp : "Gonnet";
+      card.innerHTML = `
+        <div class="fecha"><div class="n">${m.n}</div><div class="t">Fecha</div></div>
+        <div>
+          <div class="teams">
+            <span class="${m.home ? "g" : "opp"}">${local}</span>
+            <span class="vs">VS</span>
+            <span class="${m.home ? "opp" : "g"}">${visita}</span>
+            ${m.tent ? '<span class="flag">⚠ a confirmar</span>' : ''}
+          </div>
+          <span class="side ${m.home ? "local" : "visita"}">${m.home ? "🏠 De local" : "✈️ De visitante"}</span>
+        </div>
+        <button class="pred ${st}" title="Marcá tu predicción" aria-label="Predicción fecha ${m.n}">${ICON[st]}</button>
+      `;
+      const btn = card.querySelector(".pred");
+      const cycle = (e) => {
+        e.stopPropagation();
+        const i = (STATES.indexOf(preds[m.n] || "") + 1) % STATES.length;
+        preds[m.n] = STATES[i];
+        if (!preds[m.n]) delete preds[m.n];
+        localStorage.setItem(KEY, JSON.stringify(preds));
+        render();
+      };
+      card.addEventListener("click", cycle);
+      btn.addEventListener("click", cycle);
+      fxEl.appendChild(card);
+    });
+    updateTally();
+  }
+
+  function updateTally() {
+    let w = 0, d = 0, l = 0;
+    Object.values(preds).forEach(v => { if (v === "win") w++; else if (v === "draw") d++; else if (v === "loss") l++; });
+    const pts = w * 3 + d;
+    tallyEl.innerHTML = `<span>✅ Victorias <b>${w}</b></span><span>🤝 Empates <b>${d}</b></span><span>❌ Derrotas <b>${l}</b></span><span>· 🏆 <b>${pts}</b> puntos</span>`;
+  }
+
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f;
+    [...e.currentTarget.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+
+  // ---- Cuenta regresiva ----
+  const target = new Date("2026-07-25T13:00:00");
+  const pad = (x) => String(x).padStart(2, "0");
+  function tick() {
+    const diff = target - new Date();
+    if (diff <= 0) {
+      document.getElementById("countRival").textContent = "¡Hoy juega Gonnet! 🟡⚫";
+      ["d","h","m","s"].forEach(id => document.getElementById(id).textContent = "0");
+      return;
+    }
+    const dd = Math.floor(diff / 86400000);
+    const hh = Math.floor(diff % 86400000 / 3600000);
+    const mm = Math.floor(diff % 3600000 / 60000);
+    const ss = Math.floor(diff % 60000 / 1000);
+    document.getElementById("d").textContent = dd;
+    document.getElementById("h").textContent = pad(hh);
+    document.getElementById("m").textContent = pad(mm);
+    document.getElementById("s").textContent = pad(ss);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- Camiseta editable ----
+  const inName = document.getElementById("inName"), inNum = document.getElementById("inNum");
+  const jName = document.getElementById("jName"), jNum = document.getElementById("jNum");
+  const JKEY = "gonnet_jersey_v1";
+  try {
+    const j = JSON.parse(localStorage.getItem(JKEY) || "null");
+    if (j) { inName.value = j.name; inNum.value = j.num; }
+  } catch (e) {}
+  function syncJersey() {
+    jName.textContent = (inName.value || "GONNET").toUpperCase();
+    jNum.textContent = inNum.value.replace(/\D/g, "") || "0";
+    localStorage.setItem(JKEY, JSON.stringify({ name: inName.value, num: inNum.value }));
+  }
+  inName.addEventListener("input", syncJersey);
+  inNum.addEventListener("input", syncJersey);
+  syncJersey();
+
+  // ---- Tema ----
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  });
+
+  render();
+</script>
+</body>
+</html>
